@@ -1,0 +1,16 @@
+{
+  "name": "remike-weather",
+  "version": "1.0.0",
+  "description": "Dashboard cuaca Indonesia — cari kota mana pun, lihat kondisi saat ini, prakiraan 7 hari, dan grafik suhu per jam. Data dari Open-Meteo.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  },
+  "author": "Remike Dev (Wiranata Sutoyo)",
+  "license": "MIT"
+}

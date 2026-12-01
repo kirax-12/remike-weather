@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Dashboard cuaca Indonesia: kondisi saat ini, prakiraan 7 hari, dan suhu per jam untuk kota mana pun. Data dari Open-Meteo."
+    />
+    <title>Remike Weather — Cuaca Indonesia Hari Ini</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">🌦️</span>
+          <div>
+            <p class="brand-name">Remike Weather</p>
+            <p class="brand-sub">Cuaca Indonesia, tanpa ribet</p>
+          </div>
+        </div>
+        <p class="header-note">Data: Open-Meteo · diperbarui tiap membuka halaman</p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="search-block" aria-label="Pencarian kota">
+        <form id="search-form" autocomplete="off">
+          <label class="visually-hidden" for="search-input">Cari kota</label>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Cari kota… mis. Yogyakarta, Makassar, Tokyo"
+            aria-expanded="false"
+            aria-controls="search-results"
+          />
+          <button type="submit">Cari</button>
+          <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+        </form>
+        <div class="chips" aria-label="Kota populer">
+          <span class="chips-label">Cepat:</span>
+          <!-- chip diisi dari JS agar satu sumber data -->
+          <span id="quick-chips"></span>
+        </div>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="error-box" class="error-box" hidden>
+        <p id="error-text"></p>
+        <button id="retry-btn" type="button">Coba lagi</button>
+      </div>
+
+      <div id="content" hidden>
+        <section class="card current-card" aria-label="Kondisi saat ini">
+          <div class="current-main">
+            <p class="place-name" id="place-name">—</p>
+            <p class="place-meta" id="place-meta">—</p>
+            <p class="current-temp"><span id="current-temp">–</span></p>
+            <p class="current-desc" id="current-desc">—</p>
+          </div>
+          <dl class="current-stats">
+            <div>
+              <dt>Terasa seperti</dt>
+              <dd id="stat-feels">–</dd>
+            </div>
+            <div>
+              <dt>Kelembapan</dt>
+              <dd id="stat-humidity">–</dd>
+            </div>
+            <div>
+              <dt>Angin</dt>
+              <dd id="stat-wind">–</dd>
+            </div>
+            <div>
+              <dt>Arah angin</dt>
+              <dd id="stat-winddir">–</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="card" aria-label="Suhu per jam hari ini">
+          <h2>Suhu per jam — hari ini</h2>
+          <div id="hourly-chart"></div>
+        </section>
+
+        <section class="card" aria-label="Prakiraan 7 hari">
+          <h2>Prakiraan 7 hari</h2>
+          <ul id="daily-list" class="daily-list"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Dibuat oleh <strong>Remike Dev</strong> (Wiranata Sutoyo) · Data cuaca dari
+          <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo.com</a>
+          (gratis, tanpa API key)
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
